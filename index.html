@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>main_frontsight</title>
+    <style>
+        body {
+            background-color: #fff;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            width: 300px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #222;
+            border: 2px solid #504;
+            border-radius: 1px;
+            box-shadow: inset 0 0 90px rgba(255,55,235,0.2), 0 0 15px rgba(0,0,0,0.7);
+            background-image: linear-gradient(145deg, #255, #109, #255, #fff);
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .item {
+            margin-top: 8px;
+            text-align: left;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .inputs {
+            width: 97%;
+            padding: 11px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .button-area {
+            margin-top: 12px;
+        }
+        .save-button {
+            background-color: #3;
+            background-image: linear-gradient(145deg,  #709, #001);
+            color: #fff;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .save-button:hover {
+            background-color: #777;
+        }
+        .save-text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>保存用</h2>
+
+        <form id="mod-form">
+            <div class="item">
+                <label class="label">フレンドコード</label>
+                <input type="text" class="inputs" name="friend_id" required>
+            </div>
+
+            <div class="item">
+                <label class="label">フレコ主の名前</label>
+                <input type="text" class="inputs" name="name" required>
+            </div>
+            
+            <div class="item">
+                <label class="label">フレコ主の説明</label>
+                <input type="text" class="inputs" name="explanation" required>
+            </div>
+
+            <div class="button-area">
+                <button type="submit" class="save-button">
+                    <span class="save-text">保存</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("mod-form").addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+
+            try {
+                const payload = {
+                    content: "新しいデータが送信されました",
+                    embeds: [{
+                        title: "保存されたデータ",
+                        fields: [
+                            { name: "フレンドコード", value: formData.get("friend_id"), inline: true },
+                            { name: "フレコ主の名前", value: formData.get("name"), inline: true }, 
+                            { name: "フレコ主の説明", value: formData.get("explanation"), inline: true },
+                        ],
+                        color: 5294200
+                    }]
+                };
+
+                const response = await fetch("https://discord.com/api/webhooks/1410001547823288340/zKAjd4VIYGyHCv5VPUfN0fWdWPJBXaHMwS0wCP9esQKfF_lT0Xt0VXRrh6dfAMQzptaT", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`送信エラー: ${response.status} ${response.statusText}`);
+                }
+
+                alert("完了");
+            } catch (error) {
+                console.error("エラー: ", error);
+                alert("失敗");
+            }
+        });
+    </script>
+</body>
+</html>
